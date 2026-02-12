@@ -1,23 +1,44 @@
 [
-  {
-    "slug": "hexagonal-architecture",
-    "title": "Why Hexagonal Architecture Changed How I Think About Code",
-    "date": "2026-02-12",
-    "category": "Architecture",
-    "excerpt": "Moving beyond layered architecture to ports and adapters transformed the way our team approaches testability, flexibility, and long-term maintainability."
-  },
-  {
-    "slug": "legacy-dotnet-performance",
-    "title": "Achieving 400% Performance Gains in Legacy .NET Systems",
-    "date": "2026-01-28",
-    "category": "Performance",
-    "excerpt": "A deep dive into the profiling, algorithmic improvements, and architectural changes that dramatically improved throughput in a decade-old codebase."
-  },
-  {
-    "slug": "building-nes-emulator",
-    "title": "Building a NES Emulator: Lessons in Low-Level Programming",
-    "date": "2026-01-15",
-    "category": "Emulation",
-    "excerpt": "What I learned by implementing every opcode of the MOS 6502 processor, from cycle timing to memory-mapped I/O, and why every developer should try it."
-  }
+    {
+        "slug": "nes-debugger",
+        "title": "Debugging the 6502: With Intent",
+        "date": "2025-10-25",
+        "category": "Emulation",
+        "excerpt": "How I built a cycle-accurate debugger for the NES, and how it helped me understand the intricacies of the 6502 architecture and its quirks."
+    },
+    {
+        "slug": "abusing-dotnet-jit",
+        "title": "Abusing the .NET JIT as a Runtime Code Generator (On Purpose)",
+        "date": "2026-02-03",
+        "category": ".NET",
+        "excerpt": "Reflection.Emit isn’t the only way to generate code at runtime. I built a tiny “compiler” that leans on the JIT, measured where it helps, and found the spots where it backfires in hilarious ways."
+    },
+    {
+        "slug": "tiny-scripting-language-expression-trees",
+        "title": "A Tiny Scripting Language That Compiles to LINQ Expression Trees",
+        "date": "2025-12-19",
+        "category": "Tooling",
+        "excerpt": "I wanted users to write filters like “price > 100 and symbol startsWith 'E'” without letting them run code. Expression trees turned out to be a sweet spot: safe-ish, composable, and (sometimes) translatable to SQL."
+    },
+    {
+        "slug": "recreating-2004-php-architecture-in-dotnet",
+        "title": "Recreating 2004-Style PHP Architecture in .NET (So You Can Feel It)",
+        "date": "2025-10-18",
+        "category": "Web Dev",
+        "excerpt": "I rebuilt a deliberately awful early-2000s web stack inside ASP.NET Core: global state, runtime includes, mixed templates, and mystery side effects. The goal wasn’t nostalgia. It was understanding why these patterns hurt."
+    },
+    {
+        "slug": "ai-assisted-binary-format-reverse-engineering",
+        "title": "Using AI to Reverse-Engineer Game File Formats (Without Trusting It)",
+        "date": "2025-06-27",
+        "category": "AI",
+        "excerpt": "LLMs are surprisingly good at guessing structure from a hex dump… and also surprisingly confident when they’re wrong. Here’s the workflow I landed on: let the model propose hypotheses, then verify everything with code."
+    },
+    {
+        "slug": "procedural-ui-from-constraints",
+        "title": "Procedural UI: Generating Web Layouts from a Constraint Solver",
+        "date": "2025-04-02",
+        "category": "Web Dev",
+        "excerpt": "Instead of hand-tuning breakpoints forever, I tried treating layout as a solvable problem: constraints, priorities, and a solver that emits CSS grid. It’s overkill… until it isn’t."
+    }
 ]

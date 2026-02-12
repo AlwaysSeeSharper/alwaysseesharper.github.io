@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lucas J. Henderson — Staff Software Engineer</title>
+  <title>Lucas Henderson — Staff Software Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -30,7 +30,6 @@
         <li><a href="#experience" class="nav__link" data-section="experience">Work History</a></li>
         <li><a href="#projects" class="nav__link" data-section="projects">Projects</a></li>
         <li><a href="#blog" class="nav__link" data-section="blog">Blog</a></li>
-        <li><a href="#contact" class="nav__link" data-section="contact">Contact</a></li>
       </ul>
     </div>
   </nav>
@@ -50,7 +49,7 @@
       <div class="hero__portrait-col">
         <div class="hero__portrait reveal">
           <div class="hero__portrait-frame">
-            <img src="ProfilePic.jpg" alt="Lucas J. Henderson" class="hero__img">
+            <img src="ProfilePic.jpg" alt="Lucas Henderson" class="hero__img">
           </div>
           <div class="hero__portrait-accent" aria-hidden="true"></div>
         </div>
@@ -58,7 +57,7 @@
       <div class="hero__text-col">
         <p class="hero__greeting reveal reveal--delay-1">Hello, I'm</p>
         <h1 class="hero__name reveal reveal--delay-2">
-          Lucas J.<br><span class="accent">Henderson</span>
+          Lucas <br><span class="accent">Henderson</span>
         </h1>
         <div class="hero__title-line reveal reveal--delay-3">
           <span class="hero__separator"></span>
@@ -70,13 +69,13 @@
           of what software can do.
         </p>
         <div class="hero__cta reveal reveal--delay-5">
-          <a href="#contact" class="btn btn--primary">Get in Touch</a>
+          <a href="mailto:Henderson.Lucas.J@gmail.com" class="btn btn--primary">Get in Touch</a>
           <a href="#experience" class="btn btn--outline">View Experience</a>
         </div>
         <div class="hero__meta reveal reveal--delay-5">
           <span class="hero__meta-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
-            Canton, MI
+            Michigan
           </span>
           <span class="hero__meta-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -458,6 +457,118 @@
             <span class="tag tag--sm">DevOps</span>
           </div>
         </div>
+
+        <div class="project-card reveal">
+          <div class="project-card__visual">
+            <div class="project-card__icon-wrap">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M8 38l6-14 8 6 8-18 10 10"/>
+                <path d="M6 42h36"/>
+                <path d="M6 6v36"/>
+                <circle cx="14" cy="24" r="2"/>
+                <circle cx="22" cy="18" r="2"/>
+                <circle cx="30" cy="12" r="2"/>
+                <circle cx="40" cy="22" r="2"/>
+              </svg>
+            </div>
+            <div class="project-card__glow"></div>
+          </div>
+          <h3 class="project-card__title">.NET JIT Code Generator</h3>
+          <p class="project-card__desc">
+            A runtime code-generation experiment that leverages the .NET JIT compiler
+            directly, measuring where dynamic compilation helps performance and where
+            it spectacularly backfires.
+          </p>
+          <div class="project-card__tags">
+            <span class="tag tag--sm">.NET</span>
+            <span class="tag tag--sm">JIT</span>
+            <span class="tag tag--sm">Performance</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal reveal--delay-1">
+          <div class="project-card__visual">
+            <div class="project-card__icon-wrap">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M10 12h28v24H10z"/>
+                <path d="M16 18l4 6-4 6"/>
+                <path d="M24 30h8"/>
+                <path d="M6 8l4 4-4 4"/>
+                <circle cx="40" cy="10" r="3"/>
+                <path d="M37 10h-8"/>
+              </svg>
+            </div>
+            <div class="project-card__glow"></div>
+          </div>
+          <h3 class="project-card__title">Tiny Scripting Language</h3>
+          <p class="project-card__desc">
+            A small DSL that compiles user-written filter expressions like
+            "price &gt; 100 and symbol startsWith 'E'" into LINQ Expression Trees &mdash;
+            safe, composable, and translatable to SQL.
+          </p>
+          <div class="project-card__tags">
+            <span class="tag tag--sm">LINQ</span>
+            <span class="tag tag--sm">Expression Trees</span>
+            <span class="tag tag--sm">DSL</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal reveal--delay-2">
+          <div class="project-card__visual">
+            <div class="project-card__icon-wrap">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="8" y="6" width="32" height="36" rx="2"/>
+                <path d="M14 14h20"/>
+                <path d="M14 20h14"/>
+                <path d="M14 26h18"/>
+                <path d="M14 32h10"/>
+                <circle cx="38" cy="36" r="6"/>
+                <path d="M36 36l2 2 3-4"/>
+              </svg>
+            </div>
+            <div class="project-card__glow"></div>
+          </div>
+          <h3 class="project-card__title">AI Binary Format Reverse Engineering</h3>
+          <p class="project-card__desc">
+            A workflow combining LLM-generated hypotheses with verification code to
+            reverse-engineer unknown game file formats from raw hex dumps &mdash; trusting
+            the model to propose, never to decide.
+          </p>
+          <div class="project-card__tags">
+            <span class="tag tag--sm">AI</span>
+            <span class="tag tag--sm">Reverse Engineering</span>
+            <span class="tag tag--sm">Tooling</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal reveal--delay-3">
+          <div class="project-card__visual">
+            <div class="project-card__icon-wrap">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="4" y="4" width="16" height="12" rx="2"/>
+                <rect x="28" y="4" width="16" height="8" rx="2"/>
+                <rect x="4" y="22" width="12" height="22" rx="2"/>
+                <rect x="22" y="18" width="22" height="14" rx="2"/>
+                <rect x="22" y="38" width="22" height="6" rx="2"/>
+                <path d="M10 10h4"/>
+                <path d="M34 8h4"/>
+                <path d="M10 32v6"/>
+              </svg>
+            </div>
+            <div class="project-card__glow"></div>
+          </div>
+          <h3 class="project-card__title">Procedural UI Layout Engine</h3>
+          <p class="project-card__desc">
+            Generating responsive web layouts from a constraint solver instead of
+            hand-tuning breakpoints. Constraints in, CSS Grid out &mdash; treating
+            layout as a solvable optimization problem.
+          </p>
+          <div class="project-card__tags">
+            <span class="tag tag--sm">Constraint Solving</span>
+            <span class="tag tag--sm">CSS Grid</span>
+            <span class="tag tag--sm">Web Dev</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -476,82 +587,11 @@
     </div>
   </section>
 
-  <!-- ===== POST VIEWER OVERLAY ===== -->
-  <div class="post-viewer" id="postViewer">
-    <div class="post-viewer__backdrop" id="postViewerBackdrop"></div>
-    <div class="post-viewer__panel">
-      <button class="post-viewer__close" id="postViewerClose" aria-label="Close post">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
-      </button>
-      <article class="post-viewer__content" id="postViewerContent">
-        <!-- Rendered markdown content appears here -->
-      </article>
-    </div>
-  </div>
-
-  <!-- ===== CONTACT ===== -->
-  <section class="section contact" id="contact">
-    <div class="section__inner">
-      <div class="section__header reveal">
-        <span class="section__number">06</span>
-        <h2 class="section__title">Contact</h2>
-        <div class="section__line"></div>
-      </div>
-      <div class="contact__grid">
-        <div class="contact__info reveal">
-          <h3 class="contact__heading">Let's Build Something<br><span class="accent">Together.</span></h3>
-          <p class="contact__text">
-            Whether you have a project in mind, a position to discuss, or just want to
-            connect — I'd love to hear from you.
-          </p>
-          <div class="contact__details">
-            <a href="mailto:Henderson.Lucas.J@gmail.com" class="contact__detail">
-              <span class="contact__detail-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              </span>
-              <span>Henderson.Lucas.J@gmail.com</span>
-            </a>
-            <a href="tel:+18327719320" class="contact__detail">
-              <span class="contact__detail-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
-              </span>
-              <span>(832) 771-9320</span>
-            </a>
-            <div class="contact__detail">
-              <span class="contact__detail-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
-              </span>
-              <span>Canton, MI 48188</span>
-            </div>
-          </div>
-        </div>
-        <form class="contact__form reveal reveal--delay-2" onsubmit="return false;">
-          <div class="form-group">
-            <label for="name" class="form-label">Name</label>
-            <input type="text" id="name" class="form-input" placeholder="Your name" autocomplete="name">
-          </div>
-          <div class="form-group">
-            <label for="email" class="form-label">Email</label>
-            <input type="email" id="email" class="form-input" placeholder="your@email.com" autocomplete="email">
-          </div>
-          <div class="form-group">
-            <label for="message" class="form-label">Message</label>
-            <textarea id="message" class="form-input form-textarea" placeholder="Tell me about your project..." rows="5"></textarea>
-          </div>
-          <button type="submit" class="btn btn--primary btn--full">
-            Send Message
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-          </button>
-        </form>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="footer__inner">
-      <p class="footer__copy">&copy; 2026 Lucas J. Henderson. Crafted with precision.</p>
-      <p class="footer__tagline">Staff Engineer &bull; Architect &bull; Builder</p>
+      <p class="footer__copy">&copy; 2026 Lucas Henderson. Crafted with precision.</p>
+      <p class="footer__tagline">Staff Engineer &bull; Architect &bull; Code Addict</p>
     </div>
   </footer>
 

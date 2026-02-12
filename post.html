@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — Lucas Henderson</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ── Variables (matching main site) ── */
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #111111;
+      --bg-tertiary: #1a1a1a;
+      --bg-card: #141414;
+      --accent: #c9a84c;
+      --accent-light: #e3cc7a;
+      --accent-dark: #a08230;
+      --accent-glow: rgba(201, 168, 76, 0.15);
+      --accent-glow-strong: rgba(201, 168, 76, 0.35);
+      --text-primary: #ede8df;
+      --text-secondary: #9e9889;
+      --text-muted: #5a564f;
+      --text-inverse: #0a0a0a;
+      --border: rgba(201, 168, 76, 0.12);
+      --border-strong: rgba(201, 168, 76, 0.25);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Outfit', -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    ::selection { background: var(--accent); color: var(--text-inverse); }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: color 0.3s ease; }
+    a:hover { color: var(--accent-light); }
+
+    /* ── Noise Overlay ── */
+    .noise {
+      position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat; background-size: 256px 256px;
+    }
+
+    /* ── Decorative Background ── */
+    .bg-shapes { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .bg-shapes .orb {
+      position: absolute;
+      border-radius: 50%;
+      animation: drift 30s ease-in-out infinite;
+    }
+    .bg-shapes .orb-1 {
+      width: 600px; height: 600px;
+      top: -200px; right: -150px;
+      background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    }
+    .bg-shapes .orb-2 {
+      width: 400px; height: 400px;
+      bottom: -100px; left: -100px;
+      background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 70%);
+      animation-delay: -15s;
+    }
+    .bg-shapes .line-accent {
+      position: absolute;
+      width: 1px;
+      height: 100vh;
+      left: clamp(60px, 8vw, 120px);
+      top: 0;
+      background: linear-gradient(180deg, transparent 0%, var(--border-strong) 20%, var(--border) 50%, transparent 100%);
+    }
+    .bg-shapes .line-accent-2 {
+      left: auto;
+      right: clamp(60px, 8vw, 120px);
+    }
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -40px) scale(1.05); }
+    }
+
+    /* ── Top Bar ── */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 10, 0.8);
+      backdrop-filter: blur(20px) saturate(1.2);
+      -webkit-backdrop-filter: blur(20px) saturate(1.2);
+      border-bottom: 1px solid var(--border);
+    }
+    .top-bar__inner {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1rem clamp(1.5rem, 4vw, 3rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .top-bar__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      transition: all 0.35s var(--ease-out-expo);
+    }
+    .top-bar__back:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-glow);
+      transform: translateX(-3px);
+    }
+    .top-bar__back svg { width: 14px; height: 14px; }
+    .top-bar__logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .top-bar__logo span { color: var(--accent); }
+
+    /* ── Loading State ── */
+    .post-loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+    }
+    .post-loading .dot {
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    .post-loading .dot:nth-child(2) { animation-delay: 0.2s; }
+    .post-loading .dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes pulse {
+      0%, 80%, 100% { opacity: 0.2; }
+      40% { opacity: 1; }
+    }
+
+    /* ── Article Container ── */
+    .post-page {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 4vw, 3rem) clamp(4rem, 10vw, 8rem);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+    }
+    .post-page.loaded {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Post Meta Header ── */
+    .post-meta {
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .post-meta__category {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .post-meta__category::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
+    .post-meta__date {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-top: 1rem;
+    }
+
+    /* ── Article Typography ── */
+    .post-body h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-primary);
+      line-height: 1.15;
+      margin-bottom: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .post-body h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 1.8rem);
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 3rem;
+      margin-bottom: 1rem;
+      position: relative;
+      padding-left: 1.25rem;
+    }
+    .post-body h2::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.25em;
+      width: 3px;
+      height: 0.8em;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .post-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--accent-light);
+      margin-top: 2.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .post-body p {
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 1.4rem;
+    }
+
+    .post-body strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .post-body em {
+      font-style: italic;
+      color: var(--text-primary);
+    }
+
+    .post-body a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: rgba(201, 168, 76, 0.3);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.3s ease;
+    }
+    .post-body a:hover {
+      text-decoration-color: var(--accent);
+    }
+
+    /* ── Lists ── */
+    .post-body ul, .post-body ol {
+      margin: 1.25rem 0 1.5rem 0;
+      padding-left: 0;
+      list-style: none;
+    }
+    .post-body li {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      margin-bottom: 0.6rem;
+      padding-left: 1.75rem;
+      position: relative;
+    }
+    .post-body ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.7em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      background: transparent;
+    }
+    .post-body ol { counter-reset: ol-counter; }
+    .post-body ol li::before {
+      counter-increment: ol-counter;
+      content: counter(ol-counter);
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      width: 1.2em;
+      text-align: center;
+    }
+
+    /* ── Blockquotes ── */
+    .post-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 1.25rem 1.75rem;
+      margin: 2rem 0;
+      background: linear-gradient(135deg, var(--accent-glow) 0%, transparent 100%);
+      border-radius: 0 8px 8px 0;
+      position: relative;
+    }
+    .post-body blockquote::before {
+      content: '\201C';
+      position: absolute;
+      top: -0.15rem;
+      left: 0.75rem;
+      font-family: var(--font-display);
+      font-size: 3rem;
+      color: var(--accent);
+      opacity: 0.25;
+      line-height: 1;
+    }
+    .post-body blockquote p {
+      margin-bottom: 0;
+      color: var(--text-primary);
+      font-style: italic;
+      font-size: 1.02rem;
+    }
+
+    /* ── Code ── */
+    .post-body pre {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem 1.75rem;
+      margin: 2rem 0;
+      overflow-x: auto;
+      position: relative;
+      font-size: 0;
+    }
+    .post-body pre::before {
+      content: '';
+      position: absolute;
+      top: 0.85rem;
+      left: 1rem;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #e5534b;
+      box-shadow: 14px 0 0 #d4a72c, 28px 0 0 #56d364;
+    }
+    .post-body pre code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.75;
+      color: var(--text-primary);
+      background: none;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      display: block;
+      margin-top: 0.75rem;
+    }
+
+    .post-body code {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      background: var(--bg-tertiary);
+      color: var(--accent-light);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── Horizontal Rule ── */
+    .post-body hr {
+      border: none;
+      margin: 3rem auto;
+      width: 60px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.4;
+    }
+
+    /* ── Footer ── */
+    .post-footer {
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .post-footer__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 0.75rem 1.5rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      transition: all 0.35s var(--ease-out-expo);
+    }
+    .post-footer__back:hover {
+      background: var(--accent-glow);
+      border-color: var(--accent);
+      transform: translateX(-4px);
+      color: var(--accent-light);
+    }
+    .post-footer__back svg { width: 14px; height: 14px; }
+
+    .post-footer__copy {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Drop Cap on first paragraph ── */
+    .post-body > p:first-of-type::first-letter {
+      font-family: var(--font-display);
+      font-size: 3.8rem;
+      font-weight: 600;
+      float: left;
+      color: var(--accent);
+      line-height: 0.8;
+      margin-right: 0.15rem;
+      margin-top: 0.15rem;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .post-body h2 { font-size: 1.3rem; }
+      .post-body pre { padding: 1.25rem 1rem; margin-left: -0.5rem; margin-right: -0.5rem; border-radius: 6px; }
+      .post-footer { flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="bg-shapes" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="line-accent"></div>
+    <div class="line-accent line-accent-2"></div>
+  </div>
+
+  <header class="top-bar">
+    <nav class="top-bar__inner">
+      <a href="index.html#blog" class="top-bar__back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        Back
+      </a>
+      <a href="index.html" class="top-bar__logo">L<span>.</span>H</a>
+    </nav>
+  </header>
+
+  <main class="post-page" id="postPage">
+    <div class="post-loading" id="postLoading">
+      <span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const MONTHS_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const postPage = document.getElementById('postPage');
+    const postLoading = document.getElementById('postLoading');
+
+    // Get slug from URL query param
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('slug');
+
+    if (!slug) {
+      showError('No post specified.');
+      return;
+    }
+
+    // Fetch post metadata and markdown concurrently
+    Promise.all([
+      fetch('posts/index.json').then(r => r.ok ? r.json() : []),
+      fetch('posts/' + encodeURIComponent(slug) + '.md').then(r => {
+        if (!r.ok) throw new Error('Not found');
+        return r.text();
+      })
+    ])
+    .then(([posts, md]) => {
+      const meta = Array.isArray(posts) ? posts.find(p => p.slug === slug) : null;
+      renderPost(md, meta);
+    })
+    .catch(() => showError('Could not load this post.'));
+
+    function showError(msg) {
+      postLoading.remove();
+      postPage.innerHTML = '<p style="text-align:center;color:var(--text-muted);font-family:var(--font-mono);font-size:0.85rem;padding:4rem 0;">' + msg + '</p>';
+      postPage.classList.add('loaded');
+      document.title = 'Post Not Found — Lucas Henderson';
+    }
+
+    function renderPost(md, meta) {
+      const html = markdownToHtml(md);
+      // Extract the first h1 from the markdown for the page title
+      const h1Match = md.match(/^#\s+(.*)$/m);
+      const title = h1Match ? h1Match[1] : (meta ? meta.title : 'Blog Post');
+      document.title = title + ' — Lucas Henderson';
+
+      // Remove the h1 from rendered html (we'll show it in the meta header)
+      const bodyHtml = html.replace(/^<h1>.*?<\/h1>\n?/, '');
+
+      let metaHtml = '';
+      if (meta) {
+        const d = new Date(meta.date + 'T00:00:00');
+        const dateStr = MONTHS_FULL[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+        metaHtml = `
+          <header class="post-meta">
+            <div class="post-meta__category">${escapeHtml(meta.category)}</div>
+            <h1 class="post-body" style="margin:0;">${escapeHtml(title)}</h1>
+            <div class="post-meta__date">${dateStr}</div>
+          </header>
+        `;
+      } else {
+        metaHtml = `
+          <header class="post-meta">
+            <h1 class="post-body" style="margin:0;">${escapeHtml(title)}</h1>
+          </header>
+        `;
+      }
+
+      postPage.innerHTML = `
+        ${metaHtml}
+        <div class="post-body">${bodyHtml}</div>
+        <footer class="post-footer">
+          <a href="index.html#blog" class="post-footer__back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            All Posts
+          </a>
+          <span class="post-footer__copy">&copy; 2026 Lucas Henderson</span>
+        </footer>
+      `;
+
+      // Animate in
+      requestAnimationFrame(() => {
+        postPage.classList.add('loaded');
+      });
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // ── Markdown Parser (same as main site) ──
+    function markdownToHtml(md) {
+      let html = md;
+      html = html.replace(/```(\w*)\n([\s\S]*?)```/g, function (_, lang, code) {
+        const escaped = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return '<pre><code class="lang-' + (lang || 'text') + '">' + escaped.trimEnd() + '</code></pre>';
+      });
+
+      const lines = html.split('\n');
+      const out = [];
+      let inList = false;
+      let listType = '';
+      let i = 0;
+
+      while (i < lines.length) {
+        let line = lines[i];
+        if (line.includes('<pre>')) {
+          let block = line;
+          while (!block.includes('</pre>') && i < lines.length - 1) { i++; block += '\n' + lines[i]; }
+          if (inList) { out.push(listType === 'ul' ? '</ul>' : '</ol>'); inList = false; }
+          out.push(block); i++; continue;
+        }
+        const headingMatch = line.match(/^(#{1,6})\s+(.*)$/);
+        if (headingMatch) {
+          if (inList) { out.push(listType === 'ul' ? '</ul>' : '</ol>'); inList = false; }
+          out.push('<h' + headingMatch[1].length + '>' + inlineFormat(headingMatch[2]) + '</h' + headingMatch[1].length + '>');
+          i++; continue;
+        }
+        if (/^(---|\.\.\.\.|(\*\*\*))\s*$/.test(line.trim())) {
+          if (inList) { out.push(listType === 'ul' ? '</ul>' : '</ol>'); inList = false; }
+          out.push('<hr>'); i++; continue;
+        }
+        if (line.match(/^>\s?/)) {
+          if (inList) { out.push(listType === 'ul' ? '</ul>' : '</ol>'); inList = false; }
+          const ql = [];
+          while (i < lines.length && lines[i].match(/^>\s?/)) { ql.push(lines[i].replace(/^>\s?/, '')); i++; }
+          out.push('<blockquote><p>' + inlineFormat(ql.join(' ')) + '</p></blockquote>'); continue;
+        }
+        const ulMatch = line.match(/^(\s*)[-*+]\s+(.*)$/);
+        if (ulMatch) {
+          if (!inList || listType !== 'ul') { if (inList) out.push(listType === 'ul' ? '</ul>' : '</ol>'); out.push('<ul>'); inList = true; listType = 'ul'; }
+          out.push('<li>' + inlineFormat(ulMatch[2]) + '</li>'); i++; continue;
+        }
+        const olMatch = line.match(/^(\s*)\d+\.\s+(.*)$/);
+        if (olMatch) {
+          if (!inList || listType !== 'ol') { if (inList) out.push(listType === 'ul' ? '</ul>' : '</ol>'); out.push('<ol>'); inList = true; listType = 'ol'; }
+          out.push('<li>' + inlineFormat(olMatch[2]) + '</li>'); i++; continue;
+        }
+        if (inList && line.trim() === '') { out.push(listType === 'ul' ? '</ul>' : '</ol>'); inList = false; }
+        if (line.trim() !== '') {
+          if (inList) { out.push(listType === 'ul' ? '</ul>' : '</ol>'); inList = false; }
+          const pLines = [];
+          while (i < lines.length && lines[i].trim() !== '' && !lines[i].match(/^#{1,6}\s/) && !lines[i].match(/^[-*+]\s/) && !lines[i].match(/^\d+\.\s/) && !lines[i].match(/^>/) && !lines[i].includes('<pre>') && !lines[i].match(/^(---|\*\*\*)\s*$/)) {
+            pLines.push(lines[i]); i++;
+          }
+          out.push('<p>' + inlineFormat(pLines.join(' ')) + '</p>'); continue;
+        }
+        i++;
+      }
+      if (inList) out.push(listType === 'ul' ? '</ul>' : '</ol>');
+      return out.join('\n');
+    }
+
+    function inlineFormat(text) {
+      text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
+      text = text.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+      text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      text = text.replace(/\*(.+?)\*/g, '<em>$1</em>');
+      text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      text = text.replace(/  $/, '<br>');
+      return text;
+    }
+  })();
+  </script>
+</body>
+</html>

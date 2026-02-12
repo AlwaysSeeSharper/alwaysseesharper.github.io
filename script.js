@@ -228,146 +228,7 @@
   // ════════════════════════════════════════════════════════════════
 
   const blogGrid = document.getElementById('blogGrid');
-  const postViewer = document.getElementById('postViewer');
-  const postViewerBackdrop = document.getElementById('postViewerBackdrop');
-  const postViewerClose = document.getElementById('postViewerClose');
-  const postViewerContent = document.getElementById('postViewerContent');
-
   const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-
-  // ── Lightweight Markdown → HTML parser ──
-  function markdownToHtml(md) {
-    let html = md;
-
-    // Fenced code blocks (```lang ... ```)
-    html = html.replace(/```(\w*)\n([\s\S]*?)```/g, function (_, lang, code) {
-      const escaped = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      return '<pre><code class="lang-' + (lang || 'text') + '">' + escaped.trimEnd() + '</code></pre>';
-    });
-
-    // Split into lines for block-level processing
-    const lines = html.split('\n');
-    const out = [];
-    let inList = false;
-    let listType = '';
-    let i = 0;
-
-    while (i < lines.length) {
-      let line = lines[i];
-
-      // Skip lines inside <pre> blocks (already processed)
-      if (line.includes('<pre>')) {
-        // Collect until </pre>
-        let block = line;
-        while (!block.includes('</pre>') && i < lines.length - 1) {
-          i++;
-          block += '\n' + lines[i];
-        }
-        if (inList) { out.push(listType === 'ul' ? '</ul>' : '</ol>'); inList = false; }
-        out.push(block);
-        i++;
-        continue;
-      }
-
-      // Headings
-      const headingMatch = line.match(/^(#{1,6})\s+(.*)$/);
-      if (headingMatch) {
-        if (inList) { out.push(listType === 'ul' ? '</ul>' : '</ol>'); inList = false; }
-        const level = headingMatch[1].length;
-        out.push('<h' + level + '>' + inlineFormat(headingMatch[2]) + '</h' + level + '>');
-        i++;
-        continue;
-      }
-
-      // Horizontal rule
-      if (/^(---|\.\.\.\.|\*\*\*)\s*$/.test(line.trim())) {
-        if (inList) { out.push(listType === 'ul' ? '</ul>' : '</ol>'); inList = false; }
-        out.push('<hr>');
-        i++;
-        continue;
-      }
-
-      // Blockquote
-      if (line.match(/^>\s?/)) {
-        if (inList) { out.push(listType === 'ul' ? '</ul>' : '</ol>'); inList = false; }
-        const quoteLines = [];
-        while (i < lines.length && lines[i].match(/^>\s?/)) {
-          quoteLines.push(lines[i].replace(/^>\s?/, ''));
-          i++;
-        }
-        out.push('<blockquote><p>' + inlineFormat(quoteLines.join(' ')) + '</p></blockquote>');
-        continue;
-      }
-
-      // Unordered list
-      const ulMatch = line.match(/^(\s*)[-*+]\s+(.*)$/);
-      if (ulMatch) {
-        if (!inList || listType !== 'ul') {
-          if (inList) out.push(listType === 'ul' ? '</ul>' : '</ol>');
-          out.push('<ul>');
-          inList = true;
-          listType = 'ul';
-        }
-        out.push('<li>' + inlineFormat(ulMatch[2]) + '</li>');
-        i++;
-        continue;
-      }
-
-      // Ordered list
-      const olMatch = line.match(/^(\s*)\d+\.\s+(.*)$/);
-      if (olMatch) {
-        if (!inList || listType !== 'ol') {
-          if (inList) out.push(listType === 'ul' ? '</ul>' : '</ol>');
-          out.push('<ol>');
-          inList = true;
-          listType = 'ol';
-        }
-        out.push('<li>' + inlineFormat(olMatch[2]) + '</li>');
-        i++;
-        continue;
-      }
-
-      // Close list if we hit a non-list line
-      if (inList && line.trim() === '') {
-        out.push(listType === 'ul' ? '</ul>' : '</ol>');
-        inList = false;
-      }
-
-      // Paragraph (non-empty, non-block line)
-      if (line.trim() !== '') {
-        if (inList) { out.push(listType === 'ul' ? '</ul>' : '</ol>'); inList = false; }
-        // Collect consecutive paragraph lines
-        const pLines = [];
-        while (i < lines.length && lines[i].trim() !== '' && !lines[i].match(/^#{1,6}\s/) && !lines[i].match(/^[-*+]\s/) && !lines[i].match(/^\d+\.\s/) && !lines[i].match(/^>/) && !lines[i].includes('<pre>') && !lines[i].match(/^(---|\*\*\*)\s*$/)) {
-          pLines.push(lines[i]);
-          i++;
-        }
-        out.push('<p>' + inlineFormat(pLines.join(' ')) + '</p>');
-        continue;
-      }
-
-      i++;
-    }
-
-    if (inList) out.push(listType === 'ul' ? '</ul>' : '</ol>');
-    return out.join('\n');
-  }
-
-  function inlineFormat(text) {
-    // Inline code (must come before bold/italic to avoid conflicts)
-    text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
-    // Bold + italic
-    text = text.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
-    // Bold
-    text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-    // Italic
-    text = text.replace(/\*(.+?)\*/g, '<em>$1</em>');
-    // Links
-    text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-    // Line breaks (two trailing spaces)
-    text = text.replace(/  $/, '<br>');
-    return text;
-  }
 
   // ── Fetch & Render Blog Posts ──
   async function loadBlogPosts() {
@@ -407,7 +268,9 @@
           </div>
         `;
 
-        card.addEventListener('click', () => openPost(post.slug));
+        card.addEventListener('click', () => {
+          window.open('post.html?slug=' + encodeURIComponent(post.slug), '_blank');
+        });
         blogGrid.appendChild(card);
 
         // Observe for reveal animation
@@ -423,34 +286,6 @@
     div.textContent = str;
     return div.innerHTML;
   }
-
-  // ── Open / Close Post Viewer ──
-  async function openPost(slug) {
-    try {
-      const response = await fetch('posts/' + encodeURIComponent(slug) + '.md');
-      if (!response.ok) throw new Error('Post not found');
-      const md = await response.text();
-      postViewerContent.innerHTML = markdownToHtml(md);
-      postViewer.classList.add('open');
-      document.body.classList.add('post-open');
-    } catch (_) {
-      postViewerContent.innerHTML = '<p class="blog__empty">Could not load this post.</p>';
-      postViewer.classList.add('open');
-      document.body.classList.add('post-open');
-    }
-  }
-
-  function closePost() {
-    postViewer.classList.remove('open');
-    document.body.classList.remove('post-open');
-    setTimeout(() => { postViewerContent.innerHTML = ''; }, 500);
-  }
-
-  if (postViewerClose) postViewerClose.addEventListener('click', closePost);
-  if (postViewerBackdrop) postViewerBackdrop.addEventListener('click', closePost);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && postViewer.classList.contains('open')) closePost();
-  });
 
   // ── Initialize Blog ──
   loadBlogPosts();
