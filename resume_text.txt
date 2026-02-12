@@ -1,0 +1,52 @@
+
+1
+
+Automatic Zoom
+Canton, MI 48188 LUCASJ.HENDERSON(832) 771 - 9320
+Henderson.Lucas.J@gmail.com
+EXPERIENCE
+Senior Software Developer RamQuest Nov 2024 – Jan 2025
+A short-term contract position ending when the client was purchased, terminating contractors. Primary
+responsibilities included development of new feature functionality for flagship products, modernization of
+legacy code, development of new APIs, and architecting around legacy code.
+Staff Engineer (.NET) NTT Data May 2016 – June 2024
+Software developer since the mid-range level, I’ve leveraged my drive and leadership abilities to take more
+responsibility and become the team lead on several important projects, delivering amazing client success.
+Worked as a team lead, architect, and software developer in multiple varied .NET service environments:
+● Team Lead & Software Developer: Leveraged leadership to successfully deliver high-impact projects, ensuring
+outstanding client satisfaction.
+● Full-Stack Development Leadership: Led teams as architect and software developer across diverse .NET
+environments, managing projects for healthcare, insurance, and retail clients.
+● Expertise in Databases: Hands-on experience with both on-premise and cloud database solutions, including
+Entity Framework, NHibernate, and Dapper, optimizing for performance and scalability.
+● Hexagonal Architecture & SOLID Principles: Championed hexagonal architecture design, mentoring teammates
+in SOLID principles to enhance code quality and maintainability.
+● Greenfield Project Leadership: Architected and led the development of an encryption application with Angular
+UI for secure data handling, enabling clients to request and audit file decryption efficiently.
+● Cutting-Edge Cloud-Based Solutions: Designed and built new functionalities using async messaging, SignalR,
+and the latest .NET technologies, leveraging cloud service models for scalable solutions.
+● Performance Optimizations: Enhanced legacy codebase performance by over 400% in critical areas, improving
+efficiency and processing speed.
+● Cloud Migration Expertise: Led migration of legacy WPF and monolithic applications to modern cloud
+microservices, improving reliability, scalability, and availability on Azure Cloud.
+● CI/CD Implementation: Spearheaded the transition from Jenkins to Azure for CI/CD pipelines, streamlining the
+build and deployment processes.
+● Data Encoding Optimization: Designed and implemented new algorithms to boost speed and memory
+efficiency for database operations, enhancing overall system performance.
+● Automated Error Handling: Developed automated systems to prioritize error tracking, reducing downtime and
+expediting root cause analysis and resolution.
+● Agile Team Leadership: Led multiple Agile teams, delivering client solutions from design to implementation,
+translating complex business needs into functional code.
+● Mentorship & Team Development: Mentored developers, fostering a culture of peer-to-peer learning and
+continuous improvement, ensuring long-term team growth.
+● Code Reviews & Best Practices: Conducted comprehensive code reviews, guiding teams in clean code practices
+and integration strategies.
+● Technical Hiring & Interviews: Conducted over 50 technical interviews, evaluating candidates from junior to
+senior levels to build a high-caliber development team.
+● Languages: C#, Go, PowerShell, JavaScript/TypeScript, F#, Lua, SQL
+● Libraries: NUnit, XUnit, NHibernate, NServiceBus, Entity Framework, Moq, Mediatr
+● Databases: SQL Server, Oracle, Mongo, Raven, Cosmos
+● Side Programming Interests: Emulator development (NES 6502, x86 CPU), automation
+EDUCATION
+● University of Texas at Austin: B.S. in Electrical Engineering, Minor in Japanese
+● Microsoft MCSD Certification: App Builder (C#, ASP.NET Web Applications, UWP)

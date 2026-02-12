@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "hexagonal-architecture",
+    "title": "Why Hexagonal Architecture Changed How I Think About Code",
+    "date": "2026-02-12",
+    "category": "Architecture",
+    "excerpt": "Moving beyond layered architecture to ports and adapters transformed the way our team approaches testability, flexibility, and long-term maintainability."
+  },
+  {
+    "slug": "legacy-dotnet-performance",
+    "title": "Achieving 400% Performance Gains in Legacy .NET Systems",
+    "date": "2026-01-28",
+    "category": "Performance",
+    "excerpt": "A deep dive into the profiling, algorithmic improvements, and architectural changes that dramatically improved throughput in a decade-old codebase."
+  },
+  {
+    "slug": "building-nes-emulator",
+    "title": "Building a NES Emulator: Lessons in Low-Level Programming",
+    "date": "2026-01-15",
+    "category": "Emulation",
+    "excerpt": "What I learned by implementing every opcode of the MOS 6502 processor, from cycle timing to memory-mapped I/O, and why every developer should try it."
+  }
+]
